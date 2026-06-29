@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Library, BookOpen, Calendar, TrendingUp, ArrowRight, BookCopy } from "lucide-react";
+import { Library, BookOpen, Calendar, TrendingUp, ArrowRight } from "lucide-react";
 import { MOCK_BOOKS } from "../../data/mockData";
 
 export default function Home() {
@@ -9,10 +9,10 @@ export default function Home() {
       <nav className="fixed top-0 inset-x-0 bg-white/90 backdrop-blur border-b border-border z-10">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <Library size={15} className="text-white" />
+            <div className="w-18 h-18 border-primary rounded-lg flex items-center justify-center">
+              <img src="../logo_bibliotheque.png" alt="Logo bibliotheque sans back ground" />
             </div>
-            <span className="font-bold text-foreground" style={{ fontFamily: "DM Serif Display, serif" }}>
+            <span className="font-bold text-2xl text-foreground" style={{ fontFamily: "DM Serif Display, serif" }}>
               Bibliothèque Nationale
             </span>
           </div>
@@ -38,8 +38,8 @@ export default function Home() {
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 py-24 grid lg:grid-cols-2 gap-16 items-center">
           <div className="text-white">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 backdrop-blur rounded-full text-xs font-mono uppercase tracking-widest text-white/80 mb-6 border border-white/20">
-              <BookCopy size={12} /> Espace numérique de lecture
+            <div className="inline-flex items-center gap-2 px-3 py-2 bg-white/10 backdrop-blur rounded-full text-sm font-bold uppercase tracking-widest text-white/80 mb-6 border border-white/20">
+              <Library size={16} /> Espace numérique de lecture
             </div>
             <h1
               className="text-5xl lg:text-6xl font-bold leading-[1.1] mb-6"
@@ -71,17 +71,17 @@ export default function Home() {
           {/* Floating catalogue card */}
           <div className="hidden lg:block">
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-white space-y-4">
-              <p className="text-xs font-mono uppercase tracking-widest text-white/60">Catalogue en vedette</p>
+              <p className="text-base uppercase tracking-widest text-white/60" style={{ fontFamily: "DM Serif Display, serif" }}>Catalogue en vedette</p>
               {MOCK_BOOKS.slice(0, 3).map((b) => (
                 <div key={b.id} className="flex items-center gap-3">
                   <img src={b.book_image} alt={b.title} className="w-10 h-14 object-cover rounded flex-shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-sm truncate" style={{ fontFamily: "DM Serif Display, serif" }}>
+                    <p className="font-normal text-base truncate" style={{ fontFamily: "DM Serif Display, serif" }}>
                       {b.title}
                     </p>
-                    <p className="text-xs text-white/60 truncate">{b.author}</p>
+                    <p className="text-sm text-white/60 truncate">{b.author}</p>
                   </div>
-                  <span className="text-xs font-mono text-accent bg-accent/20 px-2 py-0.5 rounded-full flex-shrink-0">
+                  <span className="text-xs text-accent bg-accent/20 px-2 py-0.5 rounded-full flex-shrink-0">
                     {b.available ? "Libre" : "Réservé"}
                   </span>
                 </div>

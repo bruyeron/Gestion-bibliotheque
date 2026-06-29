@@ -56,15 +56,15 @@ export default function Sidebar({ role, open, onClose }: SidebarProps) {
         open ? "translate-x-0" : "-translate-x-full",
       )}>
         {/* Brand */}
-        <div className="flex items-center gap-3 px-5 py-5 border-b border-sidebar-border">
-          <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
-            <Library size={15} className="text-white" />
+        <div className="flex items-center gap-3 px-5 py-5 border-b border-sidebar-border bg-[white]">
+          <div className="w-18 h-18 border-primary rounded-lg flex items-center justify-center flex-shrink-0">
+            <img src="../logo_bibliotheque.png" alt="Logo bibliotheque sans back ground" />
           </div>
           <div className="min-w-0">
-            <p className="text-sidebar-foreground font-bold text-sm leading-tight" style={{ fontFamily: "DM Serif Display, serif" }}>
+            <p className="text-[black] font-bold text-lg leading-tight" style={{ fontFamily: "DM Serif Display, serif" }}>
               Bibliothèque
             </p>
-            <p className="text-[10px] font-mono text-sidebar-foreground/40 uppercase tracking-wider">
+            <p className="text-[12px] font-mono text-black/40 uppercase tracking-wider">
               {role === "admin" ? "Administration" : "Espace client"}
             </p>
           </div>
